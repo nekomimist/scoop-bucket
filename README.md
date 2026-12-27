@@ -36,27 +36,34 @@ installation. Update any old shortcuts to use the Scoop installation.
 
 ## nskkzime
 
-Install from a non-packaged PowerShell launched directly from Explorer or the
-Start menu, as the user who will manage the IME. A normal, unelevated window is
-sufficient. Installation stops before registration if it detects data
-virtualization, which can occur in a packaged application's terminal.
+Scoop selects the ZIP for Windows x64 or Windows 11 ARM64.
+If you use the experimental ARM64 package, unregister it first.
+Open ARM64 PowerShell 7 as administrator in the experimental package folder.
+Run `.\tools\install-arm64x.ps1 -Action Unregister`.
+Sign out and back in before continuing.
+
+Open a non-packaged PowerShell from Explorer or the Start menu.
+Use a normal window under the account that will manage the IME.
+Setup stops if it detects data virtualization in a packaged terminal.
 
 ```powershell
 scoop bucket add extras
+scoop bucket add nekomimist https://github.com/nekomimist/scoop-bucket
 scoop install nekomimist/nskkzime
 ```
 
-Scoop installs PowerShell 7 and the x64 and x86 Visual C++ runtimes as dependencies.
-Approve UAC as the same user. The IME is registered machine-wide and its binaries
-are copied to protected version directories under `%ProgramFiles%\nskkzime`.
-Scoop also retains the downloaded package under `package/`, separately from its
-own installation metadata. Use one managing user; global Scoop
-installation is unsupported. ARM64 Windows is unsupported.
+Scoop installs the x64 and x86 Visual C++ runtimes.
+The x64 redistributable also includes the ARM64 runtime.
+Native setup works without PowerShell 7.
+Approve UAC as the same user. Setup registers the IME machine-wide.
+It stores protected versions under `%ProgramFiles%\nskkzime`.
+Scoop keeps its own copy under `package/`.
+Use one managing user. Global installation is unsupported.
 
-Open **nskkzime Settings** in the **Scoop Apps** Start menu folder and configure
-separately downloaded SKK dictionaries and a zenz model. Inference needs the CPU
-features listed in the upstream README. The package does not contain dictionaries,
-models, settings, or learned data.
+Open **nskkzime Settings** in the **Scoop Apps** Start menu folder.
+Configure the SKK dictionaries and zenz model separately.
+Run `nskkzime_config --check-cpu` to check inference support.
+Packages exclude dictionaries, models, settings, and learned data.
 
 Close applications before `scoop update nskkzime`. Updating keeps the old IME
 registration until the new installer switches it, with recovery on registration
@@ -75,7 +82,7 @@ not remove the protected IME version directories.
 | Package | Application | Architectures |
 | --- | --- | --- |
 | `nmf` | [Nekomimist Filer](https://github.com/nekomimist/nmf) | x64, ARM64 |
-| `nskkzime` | [nskkzime](https://github.com/nekomimist/nskkzime) | native x64 (includes x86 IME DLL) |
+| `nskkzime` | [nskkzime](https://github.com/nekomimist/nskkzime) | x64, Windows 11 ARM64 (both include an x86 IME DLL) |
 
 Each package installs the complete upstream ZIP and its license notices.
 `nmf` includes `LICENSE`, `THIRD_PARTY_LICENSES.txt`, and `licenses/`;
