@@ -8,10 +8,17 @@ upstream GitHub Releases.
 
 ## Install
 
-With Scoop installed, run in PowerShell:
+With Scoop installed, add this bucket once in PowerShell.
 
 ```powershell
 scoop bucket add nekomimist https://github.com/nekomimist/scoop-bucket
+```
+
+Choose [nmf](#nmf), [nskkzime](#nskkzime) or [NV](#nv).
+
+## nmf
+
+```powershell
 scoop install nekomimist/nmf
 nmf
 ```
@@ -19,7 +26,7 @@ nmf
 Scoop selects the x64 or ARM64 package for your machine. You can also launch
 **Nekomimist Filer** from the Start menu's **Scoop Apps** folder.
 
-## Update
+### Update
 
 Wait for file operations to finish and close all nmf windows and processes
 before updating. Run these commands from a separate PowerShell window:
@@ -48,7 +55,6 @@ Setup stops if it detects data virtualization in a packaged terminal.
 
 ```powershell
 scoop bucket add extras
-scoop bucket add nekomimist https://github.com/nekomimist/scoop-bucket
 scoop install nekomimist/nskkzime
 ```
 
@@ -77,21 +83,39 @@ Follow the upstream [complete removal instructions](https://github.com/nekomimis
 if you want to delete them too. `scoop cleanup` only cleans Scoop's copies; it does
 not remove the protected IME version directories.
 
+## NV
+
+Install the image viewer and open a folder or archive from PowerShell.
+
+```powershell
+scoop install nekomimist/nv
+nv .\photos
+nv .\book.zip
+```
+
+Scoop selects the native x64 or ARM64 build. To open NV from the Start
+menu, choose **NV Image Viewer** in **Scoop Apps**. Drop files onto the
+window to view them. Press **F1** to see the version and keyboard shortcuts.
+
+Close NV before running `scoop update nv`. By default, NV keeps settings in
+`%APPDATA%\nekomimist\nv\config.json` across updates.
+
 ## Packages
 
 | Package | Application | Architectures |
 | --- | --- | --- |
 | `nmf` | [Nekomimist Filer](https://github.com/nekomimist/nmf) | x64, ARM64 |
 | `nskkzime` | [nskkzime](https://github.com/nekomimist/nskkzime) | x64, Windows 11 ARM64 (both include an x86 IME DLL) |
+| `nv` | [NV Image Viewer](https://github.com/nekomimist/nv) | x64, ARM64 |
 
-Each package installs the complete upstream ZIP and its license notices.
-`nmf` includes `LICENSE`, `THIRD_PARTY_LICENSES.txt`, and `licenses/`;
-`nskkzime` includes `LICENSE` and `licenses/`.
+Each package installs the full upstream ZIP, including `LICENSE` and
+`licenses/`. The `nmf` package also includes `THIRD_PARTY_LICENSES.txt`.
+The `nv` package includes `THIRD_PARTY_NOTICES.md`.
 
 ## Maintenance
 
-`bucket/nmf.json` and `bucket/nskkzime.json` point to their current stable upstream
-releases. The **Update manifests** workflow checks every four hours using Scoop's `checkver`
+The manifests in [bucket/](bucket/) track stable upstream releases.
+The **Update manifests** workflow checks every four hours using Scoop's `checkver`
 and `autoupdate` support, and commits updated versions, URLs, and SHA-256 hashes
 to `main`. Hashes come from the release's `.zip.sha256` files. Prereleases are
 excluded. No separate personal access token is needed; the workflow uses this
